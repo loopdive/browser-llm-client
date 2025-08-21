@@ -1,0 +1,62 @@
+{
+  "name": "@loopdive/browser-llm-client",
+  "description": "client for interacting with LLMs in the browser.",
+  "version": "0.0.1",
+  "license": "UNLICENSED",
+  "type": "module",
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "main": "dist/main.js",
+  "types": "dist/main.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build:demo": "tsc && vite build",
+    "build": "tsc --p ./tsconfig-build.json && vite build",
+    "preview": "vite preview",
+    "prepublishOnly": "npm run build",
+    "format": "prettier --write \"src/**/*.{ts,js}\"",
+    "lint": "prettier --check \"src/**/*.{ts,js}\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "sync": "file-registry sync",
+    "pull": "file-registry pull",
+    "commit": "file-registry commit",
+    "refresh-auth": "node scripts/refresh-auth.js",
+    "push": "file-registry push",
+    "watch": "file-registry watch",
+    "postinstall": "node -e \"const fs=require('fs'); if(!fs.existsSync('AGENTS.md')) fs.symlinkSync('CLAUDE.md','AGENTS.md')\""
+  },
+  "devDependencies": {
+    "@loopdive/file-registry-cli": "link:../file-registry-cli",
+    "chokidar": "^4.0.3",
+    "dotenv": "^16.4.7",
+    "eslint": "^9.4.0",
+    "glob": "^10.4.5",
+    "html-minifier-terser": "^7.2.0",
+    "lint-staged": "^15.2.6",
+    "mime": "^4.0.7",
+    "prettier": "^3.3.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0",
+    "vite-plugin-dts": "^3.9.1",
+    "vitest": "^1.6.0"
+  },
+  "peerDependencies": {
+    "prettier": "^3.6.2"
+  },
+  "lint-staged": {
+    "*.{ts,js}": [
+      "prettier --write",
+      "eslint --cache --fix"
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0"
+  },
+  "packageManager": "pnpm@10.11.0+sha512.6540583f41cc5f628eb3d9773ecee802f4f9ef9923cc45b69890fb47991d4b092964694ec3a4f738a420c918a333062c8b925d312f42e4f0c263eb603551f977"
+}
