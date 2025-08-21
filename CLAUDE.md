@@ -29,8 +29,22 @@ The main entry point (`src/index.ts`) exports a `loadLLM()` function that:
 - The Claude client expects a backend proxy server at `/api/claude` with `/health`, `/messages`, and `/stream` endpoints
 - Models are configured in `src/local/web-llm/models.json` for WebLLM
 
+## Development Commands
+
+- `npm run dev`: Start development server with Vite
+- `npm run build`: Build the library for production
+- `npm run typecheck`: Type-check TypeScript files without emitting
+- `npm run lint`: Check code formatting with Prettier
+- `npm run format`: Auto-format code with Prettier
+
 ## Testing
 
 HTML test files are provided for manual testing:
 - `src/api/claude.test.html`: Interactive chat interface for Claude API
 - `src/local/transformer-js.test.html`: Test page for local ONNX models
+
+## Dependencies
+
+- **@anthropic-ai/sdk**: Official Anthropic SDK for Claude API integration
+- **Build tools**: Vite, TypeScript, Prettier
+- **Package manager**: pnpm v10.11.0
